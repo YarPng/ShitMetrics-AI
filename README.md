@@ -1,77 +1,61 @@
 # ShitMetrics AI
 
-**Make your AI catch its own bullshit before you do.**
+**Your AI writes bullshit. Make it check before you have to.**
 
-A lightweight, dependency-free **pre-delivery self-review skill** for AI coding assistants and agents. It asks an agent to check its own work *before* handing it to you: unsupported claims, bad commands, regressions, unnecessary complexity, wasteful backups, and scope creep.
+You ask an AI to fix one bug. It rewrites three files, creates two backups, invents a performance benchmark, and proudly reports: "Done."
 
-**Status:** v1.1 · Open source · MIT License · No API keys, servers, or extra agents.
+Sound familiar?
 
-> **ShitMetrics AI** is a prompt-based quality gate, **not** an independent verifier, static analyzer, or a guarantee of correct code. The AI still needs real tests, source inspection, and evidence.
+**ShitMetrics AI** is a `SKILL.md` that tells your agent to check its own work *before* handing it to you. Broken commands? Fake test results? Random refactoring? A 20 GB backup for a five-line change? Catch that shit first.
 
-## What it checks
+And yes, the agent has to roast **itself** when it screws up. Not you.
 
-| Check | What can go wrong |
-| --- | --- |
-| **Bullshit Index** | Hallucinated results, fabricated tests, incorrect calculations |
-| **Blue Block Index** | Unnecessary experimental branches and architectural additions |
-| **Storage Waste** | Gigabytes of generated files and redundant backups |
-| **Complexity Inflation** | More dependencies, tools, or abstractions than the task needs |
-| **Regression Risk** | New changes break previously working behavior |
-| **Token Waste** | Endless analysis and repeated reports instead of a decision |
-| **Execution Readiness** | Broken syntax, wrong shell, missing paths, unsafe side effects |
-| **User Labor** | Making users do checks the agent could perform |
-| **Scope Creep** | Quietly turning a small fix into a full rewrite |
+## What it actually does
 
-The skill requires the agent to **fix actionable defects first**, distinguish **PASS** from **NOT VERIFIED**, and stop reviewing when the evidence is sufficient. It also makes the agent finish with a short, profane, self-directed **ShitMetrics AI** verdict.
+- Checks claims against evidence. "Tested" should mean **tested**.
+- Looks for broken commands, risky changes, regressions, and unnecessary complexity.
+- Flags wasted storage, pointless research loops, and scope creep.
+- Fixes what it can before replying; admits what it hasn't verified.
+- Ends each response with a short **ShitMetrics AI:** self-review. Swearing included.
+
+That's it. No API keys, no server, no runtime, no additional AI agent.
 
 ## Install
 
-1. Download [`SKILL.md`](./SKILL.md).
-2. Add it to the skills or custom instructions supported by **your** AI agent:
-   - **Agent with skill-file support:** place `SKILL.md` where that agent discovers skills, following the agent's own documentation.
-   - **Custom-instructions-only agent:** paste the contents of `SKILL.md` into the appropriate custom-instructions/project-instructions field, subject to that product's instruction-length limits.
-3. Instruct the agent to use **ShitMetrics AI** before delivering work, if your environment requires manual activation.
+1. Grab [`SKILL.md`](./SKILL.md).
+2. Put it in your agent's skill directory, or paste it into its project/custom instructions if that's what your tool supports.
+3. Enable or invoke the skill if your agent doesn't load it automatically.
 
-**No installation command is universal.** Skill-discovery paths and automatic activation depend on the host. This repository does not install a runtime or connect to your accounts.
+The exact install path depends on the AI tool you're using. There's no universal one-click installer.
 
-## What the footer looks like
+## Example
 
-**Example — unverified PowerShell command**
+**Before:**
 
-> **ShitMetrics AI:** I wrote a fucking PowerShell command without running it in the target shell. I checked the quoting and syntax, but execution on the user's machine is **NOT VERIFIED**. One command only; no pretend success.
+> Done! Everything works.
 
-**Example — excessive backups**
+**After:**
 
-> **ShitMetrics AI:** I blindly copied build output and wasted storage like an idiot. The new backup plan excludes rebuildable intermediate objects and debug symbols **after** confirming what is required for recovery. No files were deleted.
+> **ShitMetrics AI:** I wrote a fucking PowerShell command without testing it on the target machine. I checked the syntax, but execution is **NOT VERIFIED**. Stop pretending a plausible command is a successful test.
 
-**Example — no defect found**
+The example is illustrative, not a benchmark.
 
-> **ShitMetrics AI:** No concrete bullshit found in the checks I actually performed. Tests on the target environment are still **NOT VERIFIED**; I'm not going to fabricate a failure just to sound tough.
+## Why this exists
 
-These are *illustrative outputs*, not independently validated test results.
+During a real renderer project, an AI-assisted backup workflow managed to preserve gigabytes of compiled C++ objects and debug symbols. We eventually had to audit the backups to figure out where the storage went.
 
-## Principles
+Turns out the assistant needed a pre-flight check almost as badly as the code did.
 
-- **Evidence over confidence.** Don't claim tests passed unless they were run.
-- **Repair before roast.** Profanity is a reporting style, not a bug fix.
-- **Be hard on the output, not on the user.** The criticism must be self-directed.
-- **One review, one targeted recheck.** No infinite review loops.
-- **Protect working systems.** Avoid speculative rewrites and regression risks.
-- **Don't manufacture metrics.** Only report observed or explicitly estimated quantities.
-- **Keep the footer out of deliverables.** Professional documents and source code stay clean.
+## One important catch
 
-## Origin
+This is a **prompt-based self-review**, not an independent code auditor. It can still miss bugs, make things up, or ignore instructions. Real tests still matter. We haven't measured its effectiveness in controlled trials.
 
-ShitMetrics AI grew out of a real 3D-renderer development workflow in which recursive source snapshots also captured large amounts of intermediate C++ build output. The practical takeaway: **an assistant should check storage cost, implementation scope, and recoverability before suggesting a backup command**. The incident is included as a regression case in [the skill](./SKILL.md).
-
-## Limitations
-
-This is an experimental instruction set, **not** a separately running AI, executable linter, or independent QA service. Prompt compliance and accuracy vary by model, host application, and available tools. There are no published controlled benchmarks of defect-detection improvement.
+If the agent finds no genuine mistake, it should say so rather than invent one just to deliver a better roast.
 
 ## License
 
-[MIT](./LICENSE). Contributions, issues, and examples are welcome.
+[MIT](./LICENSE). Fork it, use it, improve it. Issues and PRs are welcome.
 
 ---
 
-*Zero dependencies. Maximum self-accountability. Swearing included; evidence required.*
+*Make the AI do the embarrassing part first.*
