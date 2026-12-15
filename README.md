@@ -74,4 +74,4 @@ This is an experimental instruction set, **not** a separately running AI, execut
 
 ---
 
-*Zero dependencies. Maximum self-accountability. Optional swearing is not included.*
+*Zero dependencies. Maximum self-accountability. Swearing included; evidence required.*
